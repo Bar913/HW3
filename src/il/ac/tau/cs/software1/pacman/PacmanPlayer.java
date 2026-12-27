@@ -48,7 +48,6 @@ public class PacmanPlayer extends PacmanGameObject {
 
 		else if (other instanceof PacmanBonus) {
 			PacmanBonus bonus = (PacmanBonus) other;
-			// TODO (Question 12): look the InventoryComponent up, instead of using the field
 			InventoryComponent inventoryComponent = getComponent(InventoryComponent.class);
 			Inventory inventory = inventoryComponent.getInventory();
 
