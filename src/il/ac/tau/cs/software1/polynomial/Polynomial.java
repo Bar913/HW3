@@ -120,8 +120,11 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		double[] res = new double[this.coefficients.length];
+		for (int i = 1; i < coefficients.length; i++) {
+			res[i - 1] = coefficients[i] * i;
+		}
+		return new Polynomial(res);
 	}
 
 	/*
@@ -130,7 +133,11 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
+		if (this.getFirstDerivation().computePolynomial(x) == 0){
+			if (this.getFirstDerivation().getFirstDerivation().computePolynomial(x) != 0){
+			return true;
+			}
+		}
 		return false;
 	}
 }
